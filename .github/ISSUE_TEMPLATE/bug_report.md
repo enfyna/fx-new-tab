@@ -23,10 +23,8 @@ A clear and concise description of what you expected to happen.
 **Screenshots**
 If applicable, add screenshots to help explain your problem.
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 1.22.4]
+**Screenshot of the Console**
+If the console has any error messages you can copy it or screenshot it e.g. <img width="1831" height="860" alt="Untitled" src="https://github.com/user-attachments/assets/3b5c419e-0496-446c-afff-8c0a9b718df5" />
 
 **Additional context**
 Add any other context about the problem here.
