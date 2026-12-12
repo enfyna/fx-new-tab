@@ -1,9 +1,6 @@
 ---
 name: Bug report
 about: Create a report to help us improve
-title: ''
-labels: ''
-assignees: ''
 
 ---
 
@@ -24,7 +21,8 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **Screenshot of the Console**
-If the console has any error messages you can copy it or screenshot it e.g. <img width="1831" height="860" alt="Untitled" src="https://github.com/user-attachments/assets/3b5c419e-0496-446c-afff-8c0a9b718df5" />
+If the console has any error messages you can copy it or screenshot it e.g. 
+<img width="1831" height="860" src="https://github.com/user-attachments/assets/3b5c419e-0496-446c-afff-8c0a9b718df5" />
 
 **Additional context**
 Add any other context about the problem here.
