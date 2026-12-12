@@ -533,7 +533,7 @@ function get_rates() {
         if (navigator.onLine == false) {
             return reject("No internet connection. Cant get currency rates.");
         }
-        const base_currency = save.base_currency ?? 'TRY'.toLowerCase();
+        const base_currency = (save.base_currency ?? 'TRY').toLowerCase();
         const req: XMLHttpRequest = new XMLHttpRequest();
         req.onreadystatechange = () => {
             if (req.readyState == 4) {
