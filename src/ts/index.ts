@@ -98,12 +98,13 @@ function ready() {
 
 /// Save
 async function get_save() {
-    save = JSON.parse(localStorage.getItem('save')) as save;
-    if (!save) {
+    const data = localStorage.getItem('save');
+    if (!data) {
         using_local_save = false;
         save = await browser.storage.local.get(null) as save;
     }
     else {
+        save = JSON.parse(data) as save;
         console.info('ok!');
     }
 }
@@ -171,16 +172,16 @@ async function configure_shortcuts() {
     );
 
     const base_shortcut = container.firstChild as HTMLAnchorElement;
-    base_shortcut.classList.add(
-        save.shortcut_width ?? 'col-3',
-        save.shortcut_min_width ?? null,
-    );
+    if (save.shortcut_min_width)
+        base_shortcut.classList.add(save.shortcut_min_width, save.shortcut_width ?? 'col-3');
+    else
+        base_shortcut.classList.add(save.shortcut_width ?? 'col-3');
 
     const base_div = base_shortcut.firstChild as HTMLDivElement;
-    base_div.classList.add(
-        save.shortcut_transition ?? 'glow',
-        save.shortcut_borderless ? 'border-0' : null
-    );
+    if (save.shortcut_borderless)
+        base_div.classList.add('border-0', save.shortcut_transition ?? 'glow');
+    else
+        base_div.classList.add(save.shortcut_transition ?? 'glow');
 
     const is_circle = save.shortcut_shape == 'rounded-circle';
     if (is_circle) {
@@ -574,7 +575,11 @@ function configure_clock() {
 
     const bg_color = save.clock_color ?? 'bg-white';
     const bd_color = save.clock_border_color ?? 'bd-white';
-    clock.classList.add(bg_color, bd_color, save.clock_dark_bg ? "darken" : null);
+    const dark_bg = save.clock_dark_bg ?? false;
+    if (dark_bg)
+        clock.classList.add("darken", bg_color, bd_color);
+    else
+        clock.classList.add(bg_color, bd_color);
 
     clock.style.fontFamily = save.clock_font ?? "monospace";
     clock.style.fontWeight = save.clock_boldness ?? "bold";

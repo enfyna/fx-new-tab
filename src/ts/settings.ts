@@ -363,7 +363,7 @@ function create_shortcut_setting(id: number, elm: HTMLDivElement): HTMLDivElemen
             }
             case node.sh_name: {
                 const name = input.value.trim();
-                shortcut.name = name.length > 0 ? name : null;
+                shortcut.name = name.length > 0 ? name : '';
                 await set_save();
                 break;
             }
