@@ -100,7 +100,7 @@ async function get_save() {
     save = await browser.storage.local.get(null) as save;
 }
 let saving = false;
-const save_info = document.getElementById('save-info');
+const save_info = document.getElementById('save-info')!;
 async function set_save() {
     saving = true;
     save_info.hidden = false;
@@ -128,7 +128,7 @@ function configure_background_settings() {
             save.bg_img = ''.concat("url(", (event.target.result as string), ")");
             await set_save();
         });
-        const image = img_node.files.item(0);
+        const image = img_node.files!.item(0);
         if (!image) return;
         reader.readAsDataURL(image);
     });
@@ -810,7 +810,7 @@ function configure_import_export() {
                 break;
             }
             case "export-settings": {
-                const data = "data:text/json;charset=utf-8," 
+                const data = "data:text/json;charset=utf-8,"
                     + encodeURIComponent(JSON.stringify(save, null, 2));
 
                 const a = document.createElement('a');

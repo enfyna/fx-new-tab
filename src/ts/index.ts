@@ -166,7 +166,7 @@ async function configure_shortcuts() {
         save.container_gutter_x ?? 'gx-3',
         save.container_gutter_y ?? 'gy-3',
     );
-    container.parentElement.classList.add(
+    container.parentElement!.classList.add(
         container_h_align, container_v_align,
     );
 
@@ -196,7 +196,7 @@ async function configure_shortcuts() {
         'bg-primary', 'bg-danger', 'bg-success', 'bg-warning'
     ];
 
-    const contextMenu = document.getElementById('contextMenu');
+    const contextMenu = document.getElementById('contextMenu')!;
     contextMenu.addEventListener('click', () => {
         const id = contextMenu.dataset.id;
         const href = contextMenu.dataset.href;
@@ -329,6 +329,9 @@ async function get_shortcut_img(i: number, node: HTMLImageElement) {
         const response = await get_favicon_from_url(save.shortcuts[i].link)
 
         const img_type = response.headers.get("Content-Type");
+        if (img_type == null) {
+            throw new Error('Image Content-Type is null');
+        }
         if (img_type == 'image/svg+xml') {
             throw new Error('Cant display SVG file');
         }
@@ -339,7 +342,7 @@ async function get_shortcut_img(i: number, node: HTMLImageElement) {
             const canvas = document.createElement("canvas")
             canvas.width = img.width;
             canvas.height = img.height;
-            const context = canvas.getContext("2d");
+            const context = canvas.getContext("2d")!;
             context.drawImage(img, 0, 0);
             const dataurl = canvas.toDataURL(img_type);
             save.shortcuts[i].img = dataurl;
@@ -393,8 +396,8 @@ async function get_favicon_from_url(url: string) {
 }
 
 function center_shortcuts() {
-    document.getElementById('ShortcutContainer').parentElement.classList.replace('col-md-8', 'col-md-12');
-    document.getElementById('NCContainer').remove();
+    document.getElementById('ShortcutContainer')!.parentElement!.classList.replace('col-md-8', 'col-md-12');
+    document.getElementById('NCContainer')!.remove();
 }
 
 /// Notes
@@ -509,7 +512,7 @@ async function configure_currencies() {
             console.error(err);
         }
     }
-    const currency_container = document.getElementById('currencies');
+    const currency_container = document.getElementById('currencies')!;
 
     const card_nodes = currency_container.getElementsByClassName('card');
     const name_nodes = currency_container.getElementsByTagName('h5');
