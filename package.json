@@ -5,10 +5,11 @@
   "author": "enfyna",
   "license": "BSD-2-Clause",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "clean": "rm -fr build"
   },
   "devDependencies": {
-    "@types/firefox-webext-browser": "^111.0.1",
+    "@types/firefox-webext-browser": "^111.0.5",
     "gulp": "^4.0.2",
     "gulp-clean-css": "^4.3.0",
     "gulp-cli": "^2.3.0",
@@ -16,8 +17,9 @@
     "gulp-json-minify": "^1.2.3",
     "gulp-purgecss": "^8.0.0",
     "gulp-replace": "^1.1.4",
-    "gulp-terser": "^2.1.0",
     "gulp-svgmin": "^4.1.0",
+    "gulp-terser": "^2.1.0",
+    "typescript": "^5.8.3",
     "undici-types": "^6.19.2"
   }
 }

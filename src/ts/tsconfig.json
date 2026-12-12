@@ -4,5 +4,15 @@
       "module": "commonjs",
       "outDir": "../../build/js",
       "sourceMap": false,
-   }
+      "lib": ["ESNext", "DOM", "DOM.Iterable"],
+      "moduleResolution": "node",
+      "types": ["firefox-webext-browser"],
+      "skipLibCheck": true,
+      "strict": false,
+      "noImplicitAny": false,
+      "strictNullChecks": false,
+      "useUnknownInCatchVariables": false,
+      "downlevelIteration": true
+   },
+   "include": ["*.ts"]
 }

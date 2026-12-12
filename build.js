@@ -1,7 +1,7 @@
 const { execSync } = require("child_process");
 
 try {
-    execSync("tsc -p src/ts/tsconfig.json", { stdio: "inherit" });
+    execSync("npx tsc -p src/ts/tsconfig.json", { stdio: "inherit" });
     execSync("npx gulp", { stdio: "inherit" });
 
     console.log("\nBuild successful!");
